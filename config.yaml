@@ -1,0 +1,31 @@
+output_dir: output
+db_path: state.db
+default_lang: ko-mixed
+
+agents:
+  ceo:
+    name: CEO
+    role: 콘텐츠 전략 총괄
+  researcher:
+    name: Researcher
+    role: 자료 조사 및 핵심 포인트 추출
+  writer:
+    name: Writer
+    role: 블로그 초안 작성
+  editor:
+    name: Editor
+    role: 톤·구조·오타 검수
+  sns:
+    name: SNS Agent
+    role: SNS 짧은 글 파생
+
+lengths:
+  short:
+    words: 600
+    sns_count: 3
+  medium:
+    words: 1200
+    sns_count: 3
+  long:
+    words: 2000
+    sns_count: 5

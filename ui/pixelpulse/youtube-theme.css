@@ -1,0 +1,237 @@
+/* YouTube project team — partner overlay (does not modify PixelPulse core) */
+
+body.partner-yt-mode {
+  --yt-red: #ff0000;
+  --yt-red-soft: rgba(255, 0, 0, 0.15);
+  --yt-bg: #0f0f0f;
+  --yt-panel: #181818;
+  --yt-border: #303030;
+  --yt-text: #f1f1f1;
+  --yt-muted: #aaaaaa;
+}
+
+body.partner-yt-mode {
+  background: var(--yt-bg) !important;
+}
+
+body.partner-yt-mode .topbar {
+  background: linear-gradient(180deg, #212121 0%, #0f0f0f 100%) !important;
+  border-bottom: 2px solid var(--yt-red) !important;
+  box-shadow: 0 2px 16px rgba(255, 0, 0, 0.12);
+}
+
+body.partner-yt-mode .topbar__title {
+  color: var(--yt-text) !important;
+  letter-spacing: 0.06em;
+}
+
+body.partner-yt-mode .topbar__subtitle {
+  color: var(--yt-red) !important;
+  font-weight: 600;
+}
+
+body.partner-yt-mode .dashboard {
+  background: var(--yt-bg);
+}
+
+body.partner-yt-mode .canvas-wrap {
+  position: relative;
+  border-top: 1px solid var(--yt-border);
+  display: flex;
+  flex-direction: column;
+}
+
+body.partner-yt-mode #office-canvas {
+  flex: 1;
+  min-height: 0;
+}
+
+body.partner-yt-mode .cost-pill {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  left: auto;
+  z-index: 30;
+  margin: 0;
+  min-width: 120px;
+  justify-content: flex-end;
+  background: rgba(24, 24, 24, 0.95) !important;
+  border: 1px solid var(--yt-border) !important;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+  pointer-events: auto;
+}
+
+body.partner-yt-mode .cost-pill__amount {
+  font-size: 16px !important;
+}
+
+body.partner-yt-mode .cost-pill__label {
+  font-size: 9px !important;
+}
+
+/* ---- Org map: pipeline lanes (readable at a glance) ---- */
+
+#partner-yt-orgmap {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  padding: 10px 12px 8px;
+  padding-right: 148px; /* cost pill 영역 확보 */
+  background: linear-gradient(180deg, #1a1a1a 0%, #121212 100%);
+  border-bottom: 1px solid var(--yt-border);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+  position: relative;
+  z-index: 20;
+  flex-shrink: 0;
+}
+
+.yt-org-lane {
+  --lane-color: #888;
+  background: var(--yt-panel);
+  border: 1px solid var(--yt-border);
+  border-top: 3px solid var(--lane-color);
+  border-radius: 8px;
+  padding: 8px 10px 10px;
+  min-height: 88px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: box-shadow 0.2s, transform 0.15s;
+}
+
+.yt-org-lane.is-active {
+  box-shadow: 0 0 0 1px var(--lane-color), 0 4px 20px rgba(0, 0, 0, 0.45);
+  transform: translateY(-1px);
+}
+
+.yt-org-phase {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--lane-color);
+  text-transform: uppercase;
+}
+
+.yt-org-team {
+  font-family: "JetBrains Mono", "Press Start 2P", monospace;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--yt-text);
+  line-height: 1.25;
+}
+
+.yt-org-agents {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-top: 2px;
+}
+
+.yt-org-agent {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: "JetBrains Mono", system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: #e8e8e8;
+  line-height: 1.2;
+}
+
+.yt-org-agent__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #555;
+  flex-shrink: 0;
+}
+
+.yt-org-agent.is-active .yt-org-agent__dot {
+  background: var(--lane-color);
+  box-shadow: 0 0 6px var(--lane-color);
+}
+
+.yt-org-agent.is-active {
+  color: #fff;
+}
+
+.yt-org-agent.is-error .yt-org-agent__dot {
+  background: #ff4444;
+}
+
+.yt-org-agent__role {
+  display: block;
+  font-size: 10px;
+  font-weight: 400;
+  color: var(--yt-muted);
+  margin-top: 1px;
+}
+
+@media (max-width: 1100px) {
+  #partner-yt-orgmap {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding-right: 12px;
+    padding-bottom: 52px;
+  }
+
+  body.partner-yt-mode .cost-pill {
+    top: auto;
+    bottom: 8px;
+    right: 12px;
+  }
+}
+
+@media (max-width: 720px) {
+  #partner-yt-orgmap {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---- Sidebar: bigger agent names ---- */
+
+body.partner-yt-mode .activity-agent {
+  padding: 8px 10px !important;
+  border-left: 3px solid transparent;
+  margin-bottom: 4px;
+  border-radius: 4px;
+}
+
+body.partner-yt-mode .activity-agent .activity-agent__name,
+body.partner-yt-mode .activity-agent {
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  line-height: 1.35 !important;
+}
+
+body.partner-yt-mode .sidebar__section .sidebar__heading {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+body.partner-yt-mode .pipeline-stage {
+  font-size: 11px !important;
+}
+
+body.partner-yt-mode .partner-yt-control {
+  border-color: rgba(255, 0, 0, 0.35);
+  background: rgba(255, 0, 0, 0.08);
+}
+
+body.partner-yt-mode .partner-yt-control__run {
+  background: var(--yt-red);
+  color: #fff;
+}
+
+/* cost-pill moved above — no duplicate rule needed */
+
+/* Tooltip readability */
+body.partner-yt-mode .tooltip {
+  font-size: 13px !important;
+  max-width: 320px;
+}
+
+body.partner-yt-mode .tooltip__row:first-child {
+  font-size: 15px !important;
+  font-weight: 700 !important;
+}

@@ -1,0 +1,17 @@
+#partner-lang-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+#partner-lang-wrap .partner-lang-label {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  color: var(--text-muted, #94a3b8);
+  letter-spacing: 0.5px;
+}
+
+#partner-lang-select {
+  min-width: 118px;
+  font-size: 11px;
+}

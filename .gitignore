@@ -1,0 +1,22 @@
+output/
+state.db
+youtube.db
+pixelpulse_runs.db
+pixelpulse_runs.db-shm
+pixelpulse_runs.db-wal
+.env
+__pycache__/
+*.pyc
+.venv/
+.venv-pp/
+.DS_Store
+
+# 생성물 (소스만 repo에 — PNG/DB는 로컬)
+studiodoeun/scene/*.png
+studiodoeun/scene/*.jpg
+studiodoeun/scene/*.webp
+studiodoeun/thumbnail/
+studiodoeun/meta/
+studiodoeun/manifest.json
+studiodoeun/hr_report.md
+studiodoeun/hr_actions.txt

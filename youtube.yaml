@@ -1,0 +1,116 @@
+# 유튜브 자동화 조직 설정 — 스튜디오 도은
+output_dir: studiodoeun
+db_path: youtube.db
+default_lang: ko-mixed
+
+# 산출물 폴더 (프로젝트 루트/studiodoeun/)
+storage:
+  story_dir: story          # 인물 스토리 (.md)
+  storyboard_dir: storyboard  # MV 시놉·씬·Seedance (.md)
+  scene_dir: scene          # 참조 이미지 (.png)
+
+channel:
+  name: "스튜디오 도은"
+  # API 연결 후 Brand Guard / Idea Scout가 Analytics 기반으로 DNA 재정리 예정
+  concept: "특정 인물의 서사를 담은 AI 애니메이션 뮤직비디오 — 인물 이름 하나로 전체 스토리·콘티·이미지까지 제작"
+  tone: "인물 전기·서사 중심, 감정 arc, 뮤직비디오 내레이션에 맞는 문체"
+  audience: "인물 스토리·스포츠/역사/문화 서사, 애니메이션 MV 시청자"
+  video_length_minutes: 2       # MV 목표 1:30~2:00
+  input_mode: character_name   # 실행 시 인물명 (예: 박지성, 오타니 쇼헤이)
+  forbidden:
+    - "허위 사실·날조 전기"
+    - "실존 인물 명예훼손·근거 없는 비방"
+    - "저작권 캐릭터·실사 얼굴 무단 모방"
+    - "클릭베이트-only 제목"
+  thumbnail_style: "인물·상징 오브젝트 중심, 애니메이션 MV 톤, 고대비, 짧은 한글 텍스트"
+
+# 수동 단계 (조직 자동화 범위 밖)
+manual_steps:
+  music: "AI 음악 생성·수정은 제작자가 직접 (팀 미배치)"
+  video_edit: "완성 이미지 → CapCut에서 직접 편집·애니메이션"
+
+# 커스텀 GPT Instructions (스튜디오 도은)
+prompts:
+  story_writer: prompts/story_writer.system.md
+  synopsis_writer: prompts/synopsis_writer.system.md
+  image_generation: prompts/image_generation.system.md
+
+models:
+  text: gpt-5.5-instant          # ChatGPT 커스텀 GPT와 동일 베이스
+  image: gpt-image-1
+
+# 참조 이미지 PNG (studiodoeun/scene/)
+images:
+  enabled: true
+  model: gpt-image-1
+  size: 1536x1024
+
+workflow:
+  max_rejections: 3
+  idea_candidates: 3
+  scene_count: 10                # MV 8~12씬 (시놉 GPT가 조절)
+
+agents:
+  brand_guard:
+    name: Brand Guard
+    role: "채널 DNA·톤·금지 주제 준수 검증"
+  idea_scout:
+    name: Idea Scout
+    role: "인물(키워드) 검증·각도·훅 제안 및 재기획"
+  story_writer:
+    name: Story Writer
+    role: "인물명 기반 서사 스토리 작성 (인물 스토리텔러 GPT)"
+  story_reviewer:
+    name: Story Reviewer
+    role: "스토리 경쟁력·톤·차별성 검수"
+  synopsis_writer:
+    name: Synopsis Writer
+    role: "스토리 → 컷 씬·시놉·이미지 프롬프트 (시놉시스 GPT)"
+  synopsis_reviewer:
+    name: Synopsis Reviewer
+    role: "시놉·콘티 완성도 및 제작 가능성 검수"
+  project_pm:
+    name: Project PM
+    role: "프로젝트 폴더·manifest·에셋 구조 생성"
+  art_director:
+    name: Art Director
+    role: "컷별 이미지 생성·PNG 저장·네이밍 (이미지 생성 GPT/API)"
+  thumbnail_designer:
+    name: Thumbnail Designer
+    role: "썸네일 후보 3종 기획"
+  hr_manager:
+    name: HR Manager
+    role: "에이전트 실적·토큰·교체 추천"
+
+hr:
+  min_approval_rate: 0.5     # 이보다 낮으면 교체 검토
+  min_tasks_before_review: 2
+
+teams:
+  brand:
+    label: Brand Lab
+    color: "#FF6B6B"
+    agents: [brand_guard, idea_scout]
+  story:
+    label: Story Studio
+    color: "#FF0000"
+    agents: [story_writer, story_reviewer]
+  production:
+    label: Production
+    color: "#3EA6FF"
+    agents: [synopsis_writer, synopsis_reviewer]
+  assets:
+    label: Asset Studio
+    color: "#BC83FF"
+    agents: [project_pm, art_director, thumbnail_designer]
+  ops:
+    label: Ops & HR
+    color: "#3DDC97"
+    agents: [hr_manager]
+
+pipeline:
+  - brand
+  - story
+  - production
+  - assets
+  - ops
